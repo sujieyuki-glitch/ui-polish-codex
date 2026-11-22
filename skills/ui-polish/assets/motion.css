@@ -1,0 +1,59 @@
+/* ui-polish motion starter. Adapt values to the motion personality; keep the structure.
+   Delays come from a --d custom property set inline (see lib/motion.ts pattern). */
+
+:root {
+  /* durations */
+  --dur-press: 120ms;   /* press, toggle, color */
+  --dur-hover-out: 240ms;
+  --dur-state: 200ms;   /* dropdown, tab indicator, small state change */
+  --dur-move: 300ms;    /* modal, drawer, layout shift */
+  --dur-enter: 400ms;   /* one-shot entrance piece, the ceiling */
+
+  /* easings */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);        /* entering: fast start, soft settle */
+  --ease-in: cubic-bezier(0.3, 0, 1, 1);            /* leaving for good */
+  --ease-in-out: cubic-bezier(0.2, 0, 0, 1);        /* moving on screen (M3 standard) */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);    /* iOS-like sheet (Vaul) */
+
+  /* travel */
+  --rise: 10px;
+}
+
+/* ---- micro-interactions ---------------------------------------------------- */
+.pressable { transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) var(--ease-out); }
+.pressable:active:not(:disabled) { transform: scale(0.97); }
+
+@media (hover: hover) {
+  .lift { transition: transform var(--dur-hover-out) var(--ease-out); }
+  .lift:hover { transition-duration: var(--dur-press); transform: translateY(-2px); }
+}
+
+/* popovers grow from their trigger, never from 0 */
+.pop-in { transform-origin: var(--transform-origin, var(--radix-popper-transform-origin, top)); animation: pop-in var(--dur-state) var(--ease-out) backwards; }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.95); } }
+
+/* ---- one-shot entrances -------------------------------------------------------
+   fill-mode BACKWARDS: hidden during the delay, then back to normal style. `both`
+   would hold the end transform and keep the element on its own compositor layer. */
+@keyframes enter-rise { from { opacity: 0; transform: translateY(var(--rise)); } }
+.enter { animation: enter-rise var(--dur-enter) var(--ease-out) backwards; animation-delay: var(--d, 0ms); }
+.enter-down { --rise: -8px; }
+
+@keyframes enter-module { from { opacity: 0; transform: translateY(16px) scale(0.985); } }
+.enter-module { animation: enter-module var(--dur-enter) var(--ease-out) backwards; animation-delay: var(--d, 0ms); }
+
+@keyframes fade-in { from { opacity: 0; } }
+.fade-in { animation: fade-in 320ms var(--ease-out) backwards; animation-delay: var(--d, 0ms); }
+
+/* skeleton */
+@keyframes skeleton-pulse { 50% { opacity: 0.55; } }
+.skeleton { background: color-mix(in srgb, currentColor 9%, transparent); border-radius: 6px; animation: skeleton-pulse 1.4s ease-in-out infinite; }
+
+/* ---- reduced motion ------------------------------------------------------------
+   The common global "0.01ms" snippet keeps animation-DELAY, so staggered items would
+   still pop in late. Remove choreography outright; keep opacity-only feedback. */
+@media (prefers-reduced-motion: reduce) {
+  .enter, .enter-module, .fade-in, .pop-in, .skeleton { animation: none; }
+  .pressable:active:not(:disabled), .lift:hover { transform: none; }
+  [data-decorative-overlay] { display: none; }
+}
