@@ -9,6 +9,27 @@ Guidelines, Apple HIG, Material 3, IBM Carbon, NN/g, web.dev, MDN and Josh Comea
 (see `skills/ui-polish/references/sources.md`). It also carries field notes from a
 shipped project, the Algorithm Visualizer's "creamy CRT" motion pass.
 
+
+This public fork adds Codex installation instructions for the original
+skill by [viviannnl](https://github.com/viviannnl/ui-polish).
+
+## Install in Codex
+
+Send this to Codex:
+
+```text
+$skill-installer Install https://github.com/sujieyuki-glitch/ui-polish-codex/tree/main/skills/ui-polish
+```
+
+Then use the skill in a project with an existing web UI:
+
+```text
+$ui-polish Refine the interaction feedback and transitions while keeping the current visual style.
+```
+
+The [skill instructions](skills/ui-polish/SKILL.md), CSS template and references
+are the original versions from upstream.
+
 ## What it does
 
 1. Reads the UI's look (radii, depth, type, texture, density) and writes a
